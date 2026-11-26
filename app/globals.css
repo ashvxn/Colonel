@@ -363,6 +363,36 @@ p { margin: 0; }
 .mst-transparency ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 0.85rem; color: var(--c-ink-soft); }
 .mst-transparency li b { color: var(--c-ink); }
 
+/* ---------- EVENT GALLERY ---------- */
+.mst-gallery-masonry { column-count: 1; column-gap: 18px; }
+@media (min-width: 640px) { .mst-gallery-masonry { column-count: 2; } }
+@media (min-width: 1000px) { .mst-gallery-masonry { column-count: 3; } }
+.mst-gallery-item {
+  break-inside: avoid; margin-bottom: 18px; position: relative; background: var(--c-card);
+  border: 1px solid var(--c-line); overflow: hidden; transition: border-color 0.15s ease;
+}
+.mst-gallery-item:hover, .mst-gallery-item:focus-within { border-color: var(--c-saffron); }
+.mst-gallery-trigger {
+  display: block; width: 100%; padding: 0; margin: 0; border: none; background: none; cursor: pointer; line-height: 0;
+}
+.mst-gallery-trigger img { width: 100%; height: auto; display: block; transition: transform 0.4s ease, filter 0.4s ease; }
+.mst-gallery-item:hover img { transform: scale(1.035); filter: saturate(1.08); }
+
+.mst-lightbox-overlay {
+  position: fixed; inset: 0; z-index: 80; background: rgba(6, 8, 11, 0.95);
+  display: flex; align-items: center; justify-content: center; padding: 64px 76px;
+}
+@media (max-width: 700px) { .mst-lightbox-overlay { padding: 20px 56px; } }
+.mst-lightbox-figure { display: flex; flex-direction: column; align-items: center; gap: 16px; max-width: 100%; max-height: 100%; margin: 0; }
+.mst-lightbox-figure img { border: 1px solid var(--c-line-strong); background: var(--c-panel); object-fit: contain; }
+.mst-lightbox-caption {
+  font-family: var(--f-mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-ink-faint);
+}
+.mst-lightbox-close { position: fixed; top: 20px; right: 20px; z-index: 81; background: var(--c-bg); }
+.mst-lightbox-nav { position: fixed; top: 50%; transform: translateY(-50%); z-index: 81; background: var(--c-bg); }
+.mst-lightbox-nav.prev { left: 16px; }
+.mst-lightbox-nav.next { right: 16px; }
+
 /* ---------- FOOTER ---------- */
 .mst-footer { background: var(--c-navy); color: #cfd3c6; padding-top: 60px; }
 .mst-footer .mst-wrap { padding-bottom: 32px; }

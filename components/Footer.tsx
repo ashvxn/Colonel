@@ -1,8 +1,13 @@
+"use client";
+
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { IndiaFlag } from "./IndiaFlag";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const isHome = usePathname() === "/";
+  const resolveHref = (href: string) => (href.startsWith("#") && !isHome ? `/${href}` : href);
 
   return (
     <footer className="mst-footer">
@@ -24,10 +29,11 @@ export function Footer() {
           <div>
             <h4>Quick Links</h4>
             <ul>
-              <li><a href="#biography">Biography</a></li>
-              <li><a href="#trust">The Trust</a></li>
-              <li><a href="#trustees">Trustees</a></li>
-              <li><a href="#initiatives">Initiatives</a></li>
+              <li><a href={resolveHref("#biography")}>Biography</a></li>
+              <li><a href={resolveHref("#trust")}>The Trust</a></li>
+              <li><a href={resolveHref("#trustees")}>Trustees</a></li>
+              <li><a href={resolveHref("#initiatives")}>Initiatives</a></li>
+              <li><a href="/gallery">Gallery</a></li>
             </ul>
           </div>
           <div>

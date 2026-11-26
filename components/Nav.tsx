@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Icon } from "./Icons";
 
@@ -10,11 +11,19 @@ const LINKS = [
   { href: "#trust", label: "The Trust" },
   { href: "#trustees", label: "Trustees" },
   { href: "#initiatives", label: "Initiatives" },
+  { href: "/gallery", label: "Gallery" },
   { href: "#contact", label: "Contact Us" },
 ];
 
 export function Nav() {
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+
+  // In-page anchors only resolve on the homepage, where those sections
+  // live — elsewhere (e.g. /gallery) they need the leading "/" so the
+  // browser navigates back to the homepage section instead of a 404.
+  const resolveHref = (href: string) => (href.startsWith("#") && !isHome ? `/${href}` : href);
 
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
@@ -27,7 +36,7 @@ export function Nav() {
     <>
       <header className="mst-nav">
         <div className="mst-wrap mst-nav-inner">
-          <a href="#top" className="mst-brand">
+          <a href={resolveHref("#top")} className="mst-brand">
             <Image src="/images/logo.jpg" alt="" width={34} height={34} className="mst-brand-seal" />
             <span className="mst-brand-word">
               Major Sandeep Unnikrishnan
@@ -38,7 +47,7 @@ export function Nav() {
             <ul className="mst-navlinks">
               {LINKS.map((l) => (
                 <li key={l.href}>
-                  <a href={l.href}>{l.label}</a>
+                  <a href={resolveHref(l.href)}>{l.label}</a>
                 </li>
               ))}
             </ul>
@@ -81,14 +90,14 @@ export function Nav() {
         <ul>
           {LINKS.map((l) => (
             <li key={l.href}>
-              <a href={l.href} onClick={() => setOpen(false)}>
+              <a href={resolveHref(l.href)} onClick={() => setOpen(false)}>
                 {l.label}
               </a>
             </li>
           ))}
         </ul>
         <a
-          href="#contact"
+          href={resolveHref("#contact")}
           className="mst-btn mst-btn-solid"
           style={{ justifyContent: "center" }}
           onClick={() => setOpen(false)}
